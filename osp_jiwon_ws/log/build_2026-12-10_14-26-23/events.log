@@ -1,0 +1,69 @@
+[0.000000] (-) TimerEvent: {}
+[0.000198] (osp_final) JobQueued: {'identifier': 'osp_final', 'dependencies': OrderedDict()}
+[0.000434] (osp_final) JobStarted: {'identifier': 'osp_final'}
+[0.098545] (-) TimerEvent: {}
+[0.198744] (-) TimerEvent: {}
+[0.298889] (-) TimerEvent: {}
+[0.399097] (-) TimerEvent: {}
+[0.499264] (-) TimerEvent: {}
+[0.599582] (-) TimerEvent: {}
+[0.699787] (-) TimerEvent: {}
+[0.799983] (-) TimerEvent: {}
+[0.900180] (-) TimerEvent: {}
+[1.000392] (-) TimerEvent: {}
+[1.102120] (-) TimerEvent: {}
+[1.202358] (-) TimerEvent: {}
+[1.302548] (-) TimerEvent: {}
+[1.402735] (-) TimerEvent: {}
+[1.502951] (-) TimerEvent: {}
+[1.603226] (-) TimerEvent: {}
+[1.703575] (-) TimerEvent: {}
+[1.803908] (-) TimerEvent: {}
+[1.904116] (-) TimerEvent: {}
+[2.004274] (-) TimerEvent: {}
+[2.104456] (-) TimerEvent: {}
+[2.204665] (-) TimerEvent: {}
+[2.304873] (-) TimerEvent: {}
+[2.405079] (-) TimerEvent: {}
+[2.505295] (-) TimerEvent: {}
+[2.532509] (osp_final) Command: {'cmd': ['/usr/bin/python3', '-W', 'ignore:setup.py install is deprecated', '-W', 'ignore:easy_install command is deprecated', 'setup.py', 'develop', '--editable', '--build-directory', '/home/hohyun/osp_jiwon_ws/build/osp_final/build', '--no-deps', 'symlink_data'], 'cwd': '/home/hohyun/osp_jiwon_ws/build/osp_final', 'env': {'GZ_SIM_RESOURCE_PATH': '/opt/ros/jazzy/share', 'GZ_CONFIG_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/share/gz:/opt/ros/jazzy/opt/sdformat_vendor/share/gz:/opt/ros/jazzy/opt/gz_gui_vendor/share/gz:/opt/ros/jazzy/opt/gz_transport_vendor/share/gz:/opt/ros/jazzy/opt/gz_rendering_vendor/share/gz:/opt/ros/jazzy/opt/gz_plugin_vendor/share/gz:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/share/gz:/opt/ros/jazzy/opt/gz_msgs_vendor/share/gz:/opt/ros/jazzy/opt/gz_common_vendor/share/gz', 'SHLVL': '0', 'LD_LIBRARY_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor/lib:/opt/ros/jazzy/opt/gz_sensors_vendor/lib:/opt/ros/jazzy/opt/gz_physics_vendor/lib:/opt/ros/jazzy/opt/sdformat_vendor/lib:/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/opt/gz_gui_vendor/lib:/opt/ros/jazzy/opt/gz_transport_vendor/lib:/opt/ros/jazzy/opt/gz_rendering_vendor/lib:/opt/ros/jazzy/opt/gz_plugin_vendor/lib:/opt/ros/jazzy/opt/gz_fuel_tools_vendor/lib:/opt/ros/jazzy/opt/gz_msgs_vendor/lib:/opt/ros/jazzy/opt/gz_common_vendor/lib:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_tools_vendor/lib:/opt/ros/jazzy/opt/gz_ogre_next_vendor/lib:/opt/ros/jazzy/opt/gz_dartsim_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'HOME': '/home/hohyun', 'NODE_REPL_NODE_MODULE_DIRS': '/usr/lib/chatgpt/resources/cua_node/lib/node_modules', 'ROS_PYTHON_VERSION': '3', 'ROS_DISTRO': 'jazzy', 'IGN_GAZEBO_MODEL_PATH': '/opt/ros/jazzy/share', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'GAZEBO_MODEL_PATH': '/opt/ros/jazzy/share', 'PATH': '/home/hohyun/.codex/tmp/arg0-linux/codex-arg0Db8237:/home/hohyun/.codex/packages/app-server-daemon/releases/0.174.0-x86_64-unknown-linux-musl/codex-path:/home/hohyun/.codex/tmp/arg0-linux/codex-arg0jm5Hjg:/usr/local/lib/node_modules/@openai/codex/node_modules/@openai/codex-linux-x64/vendor/x86_64-unknown-linux-musl/codex-path:/home/hohyun/.local/bin:/opt/ros/jazzy/opt/gz_msgs_vendor/bin:/opt/ros/jazzy/opt/gz_tools_vendor/bin:/opt/ros/jazzy/opt/gz_ogre_next_vendor/bin:/opt/ros/jazzy/bin:/home/hohyun/.local/bin:/home/hohyun/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin', 'LANG': 'en_US.UTF-8', 'AMENT_PREFIX_PATH': '/opt/ros/jazzy', 'IGN_GAZEBO_RESOURCE_PATH': '/opt/ros/jazzy/share', 'GAZEBO_RESOURCE_PATH': '/opt/ros/jazzy/share', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'PWD': '/home/hohyun/osp_jiwon_ws/build/osp_final', 'NODE_REPL_TRUSTED_RPC_ENABLED': '1', 'LC_ALL': 'en_US.UTF-8', 'PYTHONPATH': '/home/hohyun/osp_jiwon_ws/build/osp_final/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/hohyun/osp_jiwon_ws/install/osp_final/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages', 'COLCON': '1', 'CMAKE_PREFIX_PATH': '/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor'}, 'shell': False}
+[2.606526] (-) TimerEvent: {}
+[2.706774] (-) TimerEvent: {}
+[2.806983] (-) TimerEvent: {}
+[2.907184] (-) TimerEvent: {}
+[3.007369] (-) TimerEvent: {}
+[3.107553] (-) TimerEvent: {}
+[3.207764] (-) TimerEvent: {}
+[3.308695] (-) TimerEvent: {}
+[3.408891] (-) TimerEvent: {}
+[3.449711] (osp_final) StdoutLine: {'line': b'running develop\n'}
+[3.508983] (-) TimerEvent: {}
+[3.609218] (-) TimerEvent: {}
+[3.709422] (-) TimerEvent: {}
+[3.809596] (-) TimerEvent: {}
+[3.909781] (-) TimerEvent: {}
+[4.010353] (-) TimerEvent: {}
+[4.066575] (osp_final) StdoutLine: {'line': b'running egg_info\n'}
+[4.110473] (-) TimerEvent: {}
+[4.141466] (osp_final) StdoutLine: {'line': b'writing osp_final.egg-info/PKG-INFO\n'}
+[4.141845] (osp_final) StdoutLine: {'line': b'writing dependency_links to osp_final.egg-info/dependency_links.txt\n'}
+[4.142956] (osp_final) StdoutLine: {'line': b'writing entry points to osp_final.egg-info/entry_points.txt\n'}
+[4.144663] (osp_final) StdoutLine: {'line': b'writing requirements to osp_final.egg-info/requires.txt\n'}
+[4.145063] (osp_final) StdoutLine: {'line': b'writing top-level names to osp_final.egg-info/top_level.txt\n'}
+[4.210585] (-) TimerEvent: {}
+[4.282614] (osp_final) StdoutLine: {'line': b"reading manifest file 'osp_final.egg-info/SOURCES.txt'\n"}
+[4.285172] (osp_final) StdoutLine: {'line': b"writing manifest file 'osp_final.egg-info/SOURCES.txt'\n"}
+[4.310683] (-) TimerEvent: {}
+[4.348399] (osp_final) StdoutLine: {'line': b'running build_ext\n'}
+[4.348913] (osp_final) StdoutLine: {'line': b'Creating /home/hohyun/osp_jiwon_ws/install/osp_final/lib/python3.12/site-packages/osp-final.egg-link (link to .)\n'}
+[4.350216] (osp_final) StdoutLine: {'line': b'Installing aruco_detector_node script to /home/hohyun/osp_jiwon_ws/install/osp_final/lib/osp_final\n'}
+[4.350602] (osp_final) StdoutLine: {'line': b'Installing exploration_node script to /home/hohyun/osp_jiwon_ws/install/osp_final/lib/osp_final\n'}
+[4.350977] (osp_final) StdoutLine: {'line': b'Installing marker_localizer_node script to /home/hohyun/osp_jiwon_ws/install/osp_final/lib/osp_final\n'}
+[4.351365] (osp_final) StdoutLine: {'line': b'Installing result_manager_node script to /home/hohyun/osp_jiwon_ws/install/osp_final/lib/osp_final\n'}
+[4.351853] (osp_final) StdoutLine: {'line': b'\n'}
+[4.352049] (osp_final) StdoutLine: {'line': b'Installed /home/hohyun/osp_jiwon_ws/build/osp_final\n'}
+[4.352209] (osp_final) StdoutLine: {'line': b'running symlink_data\n'}
+[4.410823] (-) TimerEvent: {}
+[4.439119] (osp_final) CommandEnded: {'returncode': 0}
+[4.469440] (osp_final) JobEnded: {'identifier': 'osp_final', 'rc': 0}
+[4.471623] (-) EventReactorShutdown: {}

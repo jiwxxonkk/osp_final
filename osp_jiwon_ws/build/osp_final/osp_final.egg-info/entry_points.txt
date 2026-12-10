@@ -1,0 +1,5 @@
+[console_scripts]
+aruco_detector_node = osp_final.aruco_detector_node:main
+exploration_node = osp_final.exploration_node:main
+marker_localizer_node = osp_final.marker_localizer_node:main
+result_manager_node = osp_final.result_manager_node:main

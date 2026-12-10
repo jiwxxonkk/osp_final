@@ -1,0 +1,9 @@
+source;share/osp_final/hook/pythonpath.ps1
+source;share/osp_final/hook/pythonpath.dsv
+source;share/osp_final/hook/pythonpath.sh
+source;share/osp_final/hook/ament_prefix_path.ps1
+source;share/osp_final/hook/ament_prefix_path.dsv
+source;share/osp_final/hook/ament_prefix_path.sh
+source;../../build/osp_final/share/osp_final/hook/pythonpath_develop.ps1
+source;../../build/osp_final/share/osp_final/hook/pythonpath_develop.dsv
+source;../../build/osp_final/share/osp_final/hook/pythonpath_develop.sh

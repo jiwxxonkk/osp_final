@@ -1,0 +1,7 @@
+Metadata-Version: 2.1
+Name: osp-final
+Version: 0.0.1
+Summary: OSP autonomous exploration and ArUco marker project
+Maintainer: osp team
+Maintainer-email: example@example.com
+License: Apache-2.0

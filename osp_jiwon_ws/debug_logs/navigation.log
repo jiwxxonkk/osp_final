@@ -1,0 +1,170 @@
+[INFO] [launch]: All log files can be found below /home/hohyun/.ros/log/2026-12-10-15-05-52-668266-Thinkpad-230163
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [async_slam_toolbox_node-1]: process started with pid [230189]
+[INFO] [controller_server-2]: process started with pid [230190]
+[INFO] [smoother_server-3]: process started with pid [230191]
+[INFO] [planner_server-4]: process started with pid [230192]
+[INFO] [route_server-5]: process started with pid [230193]
+[INFO] [behavior_server-6]: process started with pid [230194]
+[INFO] [bt_navigator-7]: process started with pid [230195]
+[INFO] [waypoint_follower-8]: process started with pid [230196]
+[INFO] [velocity_smoother-9]: process started with pid [230197]
+[INFO] [collision_monitor-10]: process started with pid [230198]
+[INFO] [opennav_docking-11]: process started with pid [230199]
+[INFO] [lifecycle_manager-12]: process started with pid [230200]
+[INFO] [aruco_detector_node-13]: process started with pid [230201]
+[INFO] [marker_localizer_node-14]: process started with pid [230202]
+[INFO] [exploration_node-15]: process started with pid [230203]
+[INFO] [result_manager_node-16]: process started with pid [230204]
+[INFO] [rviz2-17]: process started with pid [230205]
+[ERROR] [launch_ros.utilities.lifecycle_event_manager]: Failed to make transition 'TRANSITION_CONFIGURE' for LifecycleNode '/slam_toolbox'
+[aruco_detector_node-13] 
+[aruco_detector_node-13] A module that was compiled using NumPy 1.x cannot be run in
+[aruco_detector_node-13] NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+[aruco_detector_node-13] versions of NumPy, modules must be compiled with NumPy 2.0.
+[aruco_detector_node-13] Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+[aruco_detector_node-13] 
+[aruco_detector_node-13] If you are a user of the module, the easiest solution will be to
+[aruco_detector_node-13] downgrade to 'numpy<2' or try to upgrade the affected module.
+[aruco_detector_node-13] We expect that some modules will need time to support NumPy 2.
+[aruco_detector_node-13] 
+[aruco_detector_node-13] Traceback (most recent call last):  File "/home/hohyun/osp_jiwon_ws/install/osp_final/lib/osp_final/aruco_detector_node", line 33, in <module>
+[aruco_detector_node-13]     sys.exit(load_entry_point('osp-final', 'console_scripts', 'aruco_detector_node')())
+[aruco_detector_node-13]   File "/home/hohyun/osp_jiwon_ws/install/osp_final/lib/osp_final/aruco_detector_node", line 25, in importlib_load_entry_point
+[aruco_detector_node-13]     return next(matches).load()
+[aruco_detector_node-13]   File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 205, in load
+[aruco_detector_node-13]     module = import_module(match.group('module'))
+[aruco_detector_node-13]   File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+[aruco_detector_node-13]     return _bootstrap._gcd_import(name[level:], package, level)
+[aruco_detector_node-13]   File "/home/hohyun/osp_jiwon_ws/build/osp_final/osp_final/aruco_detector_node.py", line 4, in <module>
+[aruco_detector_node-13]     from cv_bridge import CvBridge
+[aruco_detector_node-13]   File "/opt/ros/jazzy/lib/python3.12/site-packages/cv_bridge/__init__.py", line 6, in <module>
+[aruco_detector_node-13]     from cv_bridge.boost.cv_bridge_boost import cvtColorForDisplay, getCvType
+[aruco_detector_node-13] Traceback (most recent call last):
+[aruco_detector_node-13]   File "/home/hohyun/.local/lib/python3.12/site-packages/numpy/core/_multiarray_umath.py", line 44, in __getattr__
+[aruco_detector_node-13]     raise ImportError(msg)
+[aruco_detector_node-13] ImportError: 
+[aruco_detector_node-13] A module that was compiled using NumPy 1.x cannot be run in
+[aruco_detector_node-13] NumPy 2.2.6 as it may crash. To support both 1.x and 2.x
+[aruco_detector_node-13] versions of NumPy, modules must be compiled with NumPy 2.0.
+[aruco_detector_node-13] Some module may need to rebuild instead e.g. with 'pybind11>=2.12'.
+[aruco_detector_node-13] 
+[aruco_detector_node-13] If you are a user of the module, the easiest solution will be to
+[aruco_detector_node-13] downgrade to 'numpy<2' or try to upgrade the affected module.
+[aruco_detector_node-13] We expect that some modules will need time to support NumPy 2.
+[aruco_detector_node-13] 
+[aruco_detector_node-13] 
+[lifecycle_manager-12] [INFO] [1796882757.494481064] [lifecycle_manager_navigation]: Creating
+[async_slam_toolbox_node-1] [INFO] [1796882757.761873913] [slam_toolbox]: Node using stack size 40000000
+[smoother_server-3] [INFO] [1796882757.777620647] [smoother_server]: 
+[smoother_server-3] 	smoother_server lifecycle node launched. 
+[smoother_server-3] 	Waiting on external lifecycle transitions to activate
+[smoother_server-3] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-3] [INFO] [1796882757.783824573] [smoother_server]: Creating smoother server
+[lifecycle_manager-12] [INFO] [1796882757.906028447] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-2] [INFO] [1796882758.040955703] [controller_server]: 
+[controller_server-2] 	controller_server lifecycle node launched. 
+[controller_server-2] 	Waiting on external lifecycle transitions to activate
+[controller_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-2] [INFO] [1796882758.052431200] [controller_server]: Creating controller server
+[collision_monitor-10] [INFO] [1796882758.069526591] [collision_monitor]: 
+[collision_monitor-10] 	collision_monitor lifecycle node launched. 
+[collision_monitor-10] 	Waiting on external lifecycle transitions to activate
+[collision_monitor-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[route_server-5] [INFO] [1796882758.126562007] [route_server]: 
+[route_server-5] 	route_server lifecycle node launched. 
+[route_server-5] 	Waiting on external lifecycle transitions to activate
+[route_server-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[rviz2-17] [INFO] [1796882758.544010931] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-17] [INFO] [1796882758.544274858] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)
+[behavior_server-6] [INFO] [1796882758.582198258] [behavior_server]: 
+[behavior_server-6] 	behavior_server lifecycle node launched. 
+[behavior_server-6] 	Waiting on external lifecycle transitions to activate
+[behavior_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-4] [INFO] [1796882758.584070534] [planner_server]: 
+[planner_server-4] 	planner_server lifecycle node launched. 
+[planner_server-4] 	Waiting on external lifecycle transitions to activate
+[planner_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-4] [INFO] [1796882758.587929543] [planner_server]: Creating
+[rviz2-17] [INFO] [1796882758.738849037] [rviz2]: Stereo is NOT SUPPORTED
+[waypoint_follower-8] [INFO] [1796882758.872482905] [waypoint_follower]: 
+[waypoint_follower-8] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-8] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-8] [INFO] [1796882758.873332246] [waypoint_follower]: Creating
+[velocity_smoother-9] [INFO] [1796882759.139966342] [velocity_smoother]: 
+[velocity_smoother-9] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-9] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-7] [INFO] [1796882759.324417234] [bt_navigator]: 
+[bt_navigator-7] 	bt_navigator lifecycle node launched. 
+[bt_navigator-7] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-7] [INFO] [1796882759.336537534] [bt_navigator]: Creating
+[aruco_detector_node-13] [INFO] [1796882759.451820706] [aruco_detector_node]: ArUco Original detector ready
+[opennav_docking-11] [INFO] [1796882759.629758308] [docking_server]: 
+[opennav_docking-11] 	docking_server lifecycle node launched. 
+[opennav_docking-11] 	Waiting on external lifecycle transitions to activate
+[opennav_docking-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[opennav_docking-11] [INFO] [1796882759.630047363] [docking_server]: Creating docking_server
+[lifecycle_manager-12] [INFO] [1796882760.637513735] [lifecycle_manager_navigation]: Waiting for service controller_server/get_state...
+[exploration_node-15] [INFO] [1796882761.178630607] [exploration_node]: Frontier explorer ready; waiting for /osp/start
+[lifecycle_manager-12] [INFO] [1796882762.638898521] [lifecycle_manager_navigation]: Waiting for service controller_server/get_state...
+[lifecycle_manager-12] [INFO] [1796882764.639233853] [lifecycle_manager_navigation]: Waiting for service controller_server/get_state...
+[lifecycle_manager-12] [INFO] [1796882766.644073582] [lifecycle_manager_navigation]: Waiting for service controller_server/get_state...
+[lifecycle_manager-12] [INFO] [1796882768.644361700] [lifecycle_manager_navigation]: Waiting for service controller_server/get_state...
+[lifecycle_manager-12] [INFO] [1796882770.655009051] [lifecycle_manager_navigation]: Waiting for service controller_server/get_state...
+[lifecycle_manager-12] [INFO] [1796882772.655329695] [lifecycle_manager_navigation]: Waiting for service controller_server/get_state...
+[controller_server-2] [INFO] [1796882777.739836647] [local_costmap.local_costmap]: 
+[controller_server-2] 	local_costmap lifecycle node launched. 
+[controller_server-2] 	Waiting on external lifecycle transitions to activate
+[controller_server-2] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-2] [INFO] [1796882777.741076470] [local_costmap.local_costmap]: Creating Costmap
+[planner_server-4] [INFO] [1796882777.972418498] [global_costmap.global_costmap]: 
+[planner_server-4] 	global_costmap lifecycle node launched. 
+[planner_server-4] 	Waiting on external lifecycle transitions to activate
+[planner_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-4] [INFO] [1796882778.080760159] [global_costmap.global_costmap]: Creating Costmap
+[INFO] [rviz2-17]: process has finished cleanly [pid 230205]
+[lifecycle_manager-12] [INFO] [1796882779.282269330] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-12] [INFO] [1796882779.282365483] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[lifecycle_manager-12] [ERROR] [1796882781.166251560] [lifecycle_manager_navigation]: Failed to change state for node: controller_server
+[lifecycle_manager-12] [ERROR] [1796882781.166349236] [lifecycle_manager_navigation]: Failed to bring up all requested nodes. Aborting bringup.
+[controller_server-2] [INFO] [1796882781.168017495] [controller_server]: Configuring controller interface
+[controller_server-2] [INFO] [1796882781.168074418] [controller_server]: getting progress checker plugins..
+[controller_server-2] [INFO] [1796882781.169242973] [controller_server]: getting goal checker plugins..
+[controller_server-2] [INFO] [1796882781.169896997] [controller_server]: Controller frequency set to 20.0000Hz
+[controller_server-2] [INFO] [1796882781.170055319] [local_costmap.local_costmap]: Configuring
+[controller_server-2] [INFO] [1796882781.238540354] [local_costmap.local_costmap]: Using plugin "static_layer"
+[controller_server-2] [INFO] [1796882781.257690656] [local_costmap.local_costmap]: Subscribing to the map topic (/map) with transient local durability
+[controller_server-2] [INFO] [1796882781.265212433] [local_costmap.local_costmap]: Initialized plugin "static_layer"
+[controller_server-2] [INFO] [1796882781.267350549] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[controller_server-2] [INFO] [1796882781.277775619] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-2] [INFO] [1796882781.341690352] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-2] [INFO] [1796882781.341762433] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-2] [INFO] [1796882781.349193148] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-2] [INFO] [1796882781.910747956] [local_costmap.local_costmap]: StaticLayer: Resizing static layer to 223 X 162 at 0.050000 m/pix
+[controller_server-2] [INFO] [1796882781.911037553] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-2] [INFO] [1796882781.912712149] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-2] [INFO] [1796882781.915472383] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-2] [INFO] [1796882781.917796495] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-2] [INFO] [1796882781.924907867] [controller_server]: Created controller : FollowPath of type nav2_mppi_controller::MPPIController
+[controller_server-2] [INFO] [1796882781.951810629] [controller_server]: Controller period is equal to model dt. Control sequence shifting is ON
+[controller_server-2] [INFO] [1796882781.960685975] [controller_server]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[controller_server-2] [INFO] [1796882781.960775280] [controller_server]: Critic loaded : mppi::critics::ConstraintCritic
+[controller_server-2] [INFO] [1796882781.967525578] [controller_server]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[controller_server-2] [INFO] [1796882781.967799533] [controller_server]: Critic loaded : mppi::critics::CostCritic
+[controller_server-2] [INFO] [1796882781.971000653] [controller_server]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-2] [INFO] [1796882781.971058340] [controller_server]: Critic loaded : mppi::critics::GoalCritic
+[controller_server-2] [INFO] [1796882781.973577990] [controller_server]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, and 0.500000 angular threshold.
+[controller_server-2] [INFO] [1796882781.973653576] [controller_server]: Critic loaded : mppi::critics::GoalAngleCritic
+[controller_server-2] [INFO] [1796882781.978150737] [controller_server]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[controller_server-2] [INFO] [1796882781.978222330] [controller_server]: Critic loaded : mppi::critics::PathAlignCritic
+[controller_server-2] [INFO] [1796882781.980761878] [controller_server]: Critic loaded : mppi::critics::PathFollowCritic
+[controller_server-2] [INFO] [1796882781.983957046] [controller_server]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Forward Preference
+[controller_server-2] [INFO] [1796882781.984032961] [controller_server]: Critic loaded : mppi::critics::PathAngleCritic
+[controller_server-2] [INFO] [1796882781.986153830] [controller_server]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[controller_server-2] [INFO] [1796882781.986216790] [controller_server]: Critic loaded : mppi::critics::PreferForwardCritic
+[controller_server-2] [INFO] [1796882781.991417386] [controller_server]: Optimizer reset
+[controller_server-2] [INFO] [1796882782.028288248] [MPPIController]: Configured MPPI Controller: FollowPath
+[controller_server-2] [INFO] [1796882782.028344361] [controller_server]: Controller Server has FollowPath  controllers available.

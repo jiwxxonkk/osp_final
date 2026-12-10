@@ -1,0 +1,41 @@
+aruco_detector_node:
+  ros__parameters:
+    image_topic: /camera/image_raw
+    detections_topic: /osp/aruco_detections
+    min_side_px: 12.0
+marker_localizer_node:
+  ros__parameters:
+    detections_topic: /osp/aruco_detections
+    localized_topic: /osp/localized_markers
+    scan_topic: /scan
+    camera_info_topic: /camera/camera_info
+    map_frame: map
+    max_sync_sec: 0.18
+    bearing_tolerance_deg: 2.0
+    min_rays: 2
+    cluster_gap_m: 0.20
+    min_range_m: 0.15
+    max_range_m: 7.0
+exploration_node:
+  ros__parameters:
+    map_topic: /map
+    map_frame: map
+    base_frame: base_link
+    navigation_action: /navigate_to_pose
+    min_frontier_cells: 5
+    robot_radius_m: 0.22
+    safety_margin_m: 0.08
+    blacklist_radius_m: 0.70
+    goal_timeout_sec: 60.0
+    frontier_gain: 0.15
+result_manager_node:
+  ros__parameters:
+    map_topic: /map
+    localized_topic: /osp/localized_markers
+    marker_topic: /osp/visualization_markers
+    map_frame: map
+    target_count: 3
+    timeout_sec: 600.0
+    min_observations: 3
+    max_spread_m: 0.50
+    results_dir: ~/final_ws/results

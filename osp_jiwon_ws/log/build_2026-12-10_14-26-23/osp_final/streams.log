@@ -1,0 +1,20 @@
+[2.533s] Invoking command in '/home/hohyun/osp_jiwon_ws/build/osp_final': PYTHONPATH=/home/hohyun/osp_jiwon_ws/build/osp_final/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/hohyun/osp_jiwon_ws/install/osp_final/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/hohyun/osp_jiwon_ws/build/osp_final/build --no-deps symlink_data
+[3.449s] running develop
+[4.066s] running egg_info
+[4.141s] writing osp_final.egg-info/PKG-INFO
+[4.142s] writing dependency_links to osp_final.egg-info/dependency_links.txt
+[4.143s] writing entry points to osp_final.egg-info/entry_points.txt
+[4.145s] writing requirements to osp_final.egg-info/requires.txt
+[4.145s] writing top-level names to osp_final.egg-info/top_level.txt
+[4.282s] reading manifest file 'osp_final.egg-info/SOURCES.txt'
+[4.285s] writing manifest file 'osp_final.egg-info/SOURCES.txt'
+[4.348s] running build_ext
+[4.349s] Creating /home/hohyun/osp_jiwon_ws/install/osp_final/lib/python3.12/site-packages/osp-final.egg-link (link to .)
+[4.350s] Installing aruco_detector_node script to /home/hohyun/osp_jiwon_ws/install/osp_final/lib/osp_final
+[4.350s] Installing exploration_node script to /home/hohyun/osp_jiwon_ws/install/osp_final/lib/osp_final
+[4.351s] Installing marker_localizer_node script to /home/hohyun/osp_jiwon_ws/install/osp_final/lib/osp_final
+[4.351s] Installing result_manager_node script to /home/hohyun/osp_jiwon_ws/install/osp_final/lib/osp_final
+[4.352s] 
+[4.352s] Installed /home/hohyun/osp_jiwon_ws/build/osp_final
+[4.352s] running symlink_data
+[4.439s] Invoked command in '/home/hohyun/osp_jiwon_ws/build/osp_final' returned '0': PYTHONPATH=/home/hohyun/osp_jiwon_ws/build/osp_final/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/hohyun/osp_jiwon_ws/install/osp_final/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/hohyun/osp_jiwon_ws/build/osp_final/build --no-deps symlink_data
