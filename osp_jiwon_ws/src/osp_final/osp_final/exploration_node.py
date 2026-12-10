@@ -5,13 +5,15 @@ from collections import deque
 import numpy as np
 import rclpy
 from action_msgs.msg import GoalStatus
-from geometry_msgs.msg import PoseStamped
+from geometry_msgs.msg import Point, PoseStamped
 from nav2_msgs.action import NavigateToPose
-from nav_msgs.msg import OccupancyGrid
+from nav_msgs.msg import OccupancyGrid, Path as NavPath
 from rclpy.action import ActionClient
 from rclpy.node import Node
 from std_msgs.msg import Bool
 from tf2_ros import Buffer, TransformException, TransformListener
+from visualization_msgs.msg import Marker, MarkerArray
+from rclpy.qos import QoSProfile, DurabilityPolicy, ReliabilityPolicy
 
 from .common import yaw_from_quat
 
@@ -51,6 +53,13 @@ class ExplorationNode(Node):
         self.last_goal = None
         self.blacklist = []
         self.last_warning_at = {}
+        # RViz diagnostics; Nav2 still computes the actual motion plan.
+        viz_qos = QoSProfile(depth=1)
+        viz_qos.durability = DurabilityPolicy.TRANSIENT_LOCAL
+        viz_qos.reliability = ReliabilityPolicy.RELIABLE
+        self.frontiers_pub = self.create_publisher(MarkerArray, '/osp/frontiers', viz_qos)
+        self.preview_path_pub = self.create_publisher(NavPath, '/osp/frontier_path', viz_qos)
+        self.frontier_goal_pub = self.create_publisher(PoseStamped, '/osp/frontier_goal', viz_qos)
 
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
@@ -65,6 +74,7 @@ class ExplorationNode(Node):
         period = max(0.1, float(self.get_parameter('tick_period_sec').value))
         self.timer = self.create_timer(period, self.tick)
         self.get_logger().info('Frontier explorer ready; waiting for /osp/start')
+        self.get_logger().info('RViz: /osp/frontiers (MarkerArray), /osp/frontier_path (Path), /osp/frontier_goal (Pose)')
 
     def warn_periodically(self, key, message, interval=5.0):
         """Prevent the same diagnostic from flooding the terminal."""
@@ -84,9 +94,90 @@ class ExplorationNode(Node):
     def on_finish(self, msg):
         if msg.data:
             self.running = False
+            self.clear_visualization()
             if self.goal_handle is not None:
                 self.goal_handle.cancel_goal_async()
             self.get_logger().info('Exploration stopped')
+
+    def clear_visualization(self):
+        """Remove old exploration overlays so RViz doesn't show a stale goal."""
+        marker = Marker()
+        marker.action = Marker.DELETEALL
+        self.frontiers_pub.publish(MarkerArray(markers=[marker]))
+        path = NavPath()
+        path.header.frame_id = str(self.get_parameter('map_frame').value)
+        path.header.stamp = self.get_clock().now().to_msg()
+        self.preview_path_pub.publish(path)
+
+    def publish_visualization(self, frontier_cells, map_msg, path_cells=None, goal=None):
+        """Show discovered frontiers and a BFS preview; NOT Nav2's final route.
+
+        goal: optional (world_x, world_y, yaw). path_cells: ordered (cx,cy).
+        """
+        frame = str(self.get_parameter('map_frame').value)
+        stamp = self.get_clock().now().to_msg()
+        markers = MarkerArray()
+        frontier_marker = Marker()
+        frontier_marker.header.frame_id = frame
+        frontier_marker.header.stamp = stamp
+        frontier_marker.ns = 'frontier_cells'
+        frontier_marker.id = 0
+        frontier_marker.type = Marker.POINTS
+        frontier_marker.action = Marker.ADD
+        frontier_marker.pose.orientation.w = 1.0
+        frontier_marker.scale.x = max(0.05, map_msg.info.resolution)
+        frontier_marker.scale.y = max(0.05, map_msg.info.resolution)
+        frontier_marker.color.r = 1.0
+        frontier_marker.color.g = 0.65
+        frontier_marker.color.b = 0.05
+        frontier_marker.color.a = 0.95
+        for cx, cy in frontier_cells:
+            wx, wy = self.cell_to_world(cx, cy, map_msg)
+            frontier_marker.points.append(Point(x=float(wx), y=float(wy), z=0.08))
+        markers.markers.append(frontier_marker)
+
+        goal_marker = Marker()
+        goal_marker.header.frame_id = frame
+        goal_marker.header.stamp = stamp
+        goal_marker.ns = 'frontier_goal'
+        goal_marker.id = 1
+        goal_marker.type = Marker.ARROW
+        if goal is None:
+            goal_marker.action = Marker.DELETE
+        else:
+            gx, gy, gyaw = goal
+            goal_marker.action = Marker.ADD
+            goal_marker.pose.position.x = float(gx)
+            goal_marker.pose.position.y = float(gy)
+            goal_marker.pose.position.z = 0.12
+            goal_marker.pose.orientation.z = math.sin(gyaw / 2.0)
+            goal_marker.pose.orientation.w = math.cos(gyaw / 2.0)
+            goal_marker.scale.x = 0.38
+            goal_marker.scale.y = 0.10
+            goal_marker.scale.z = 0.10
+            goal_marker.color.g = 1.0
+            goal_marker.color.b = 0.20
+            goal_marker.color.a = 1.0
+            pose = PoseStamped()
+            pose.header.frame_id = frame
+            pose.header.stamp = stamp
+            pose.pose = goal_marker.pose
+            self.frontier_goal_pub.publish(pose)
+        markers.markers.append(goal_marker)
+        self.frontiers_pub.publish(markers)
+
+        preview = NavPath()
+        preview.header.frame_id = frame
+        preview.header.stamp = stamp
+        for cx, cy in (path_cells or []):
+            wx, wy = self.cell_to_world(cx, cy, map_msg)
+            pose = PoseStamped()
+            pose.header = preview.header
+            pose.pose.position.x = float(wx)
+            pose.pose.position.y = float(wy)
+            pose.pose.orientation.w = 1.0
+            preview.poses.append(pose)
+        self.preview_path_pub.publish(preview)
 
     def robot_pose(self):
         """Return map-frame robot (x, y, yaw) using TF."""
@@ -191,6 +282,9 @@ class ExplorationNode(Node):
         # 4-connected BFS over known, collision-inflated free space.
         dist = np.full((height, width), -1, dtype=np.int32)
         dist[sy, sx] = 0
+        # Parents let us display the same grid route the selector used.
+        parent_x = np.full((height, width), -1, dtype=np.int32)
+        parent_y = np.full((height, width), -1, dtype=np.int32)
         queue = deque([(sx, sy)])
         frontiers = set()
         while queue:
@@ -203,11 +297,15 @@ class ExplorationNode(Node):
                     frontiers.add((x, y))
                 elif safe[ny, nx] and dist[ny, nx] < 0:
                     dist[ny, nx] = dist[y, x] + 1
+                    parent_x[ny, nx] = x
+                    parent_y[ny, nx] = y
                     queue.append((nx, ny))
 
         if not frontiers:
+            self.publish_visualization([], msg)
             self.warn_periodically('no_frontier', 'No reachable exploration frontier')
             return None
+        all_frontiers = list(frontiers)
 
         min_cells = max(1, int(self.get_parameter('min_frontier_cells').value))
         min_distance = max(0.0, float(self.get_parameter('min_goal_distance_m').value))
@@ -258,11 +356,11 @@ class ExplorationNode(Node):
                     # Keep candidate close to the selected frontier boundary.
                     candidate_cost = travel_distance + 0.25 * resolution * math.hypot(x - center_x, y - center_y)
                     if cluster_best is None or candidate_cost < cluster_best[0]:
-                        cluster_best = (candidate_cost, wx, wy, travel_distance)
+                        cluster_best = (candidate_cost, wx, wy, travel_distance, x, y)
 
             if cluster_best is None:
                 continue
-            _, wx, wy, travel_distance = cluster_best
+            _, wx, wy, travel_distance, goal_cx, goal_cy = cluster_best
             heading = math.atan2(wy - robot_y, wx - robot_x)
             turn = abs(self.angle_difference(heading, robot_yaw))
             score = (
@@ -271,14 +369,34 @@ class ExplorationNode(Node):
                 - frontier_gain * math.sqrt(len(cluster))
             )
             if best is None or score < best[0]:
-                best = (score, wx, wy, heading)
+                best = (score, wx, wy, heading, goal_cx, goal_cy)
 
         if best is None:
+            self.publish_visualization(all_frontiers, msg)
             self.warn_periodically(
                 'no_goal',
                 f'Frontier clusters >= {min_cells}: {kept_clusters}; no safe goal passed filters'
             )
             return None
+        # Backtrack the selected goal using the BFS parent pointers.
+        cell_path = []
+        px, py = best[4], best[5]
+        while True:
+            cell_path.append((px, py))
+            if (px, py) == (sx, sy):
+                break
+            nx, ny = int(parent_x[py, px]), int(parent_y[py, px])
+            if nx < 0 or ny < 0:
+                self.warn_periodically('preview', 'BFS preview path could not be reconstructed')
+                cell_path = []
+                break
+            px, py = nx, ny
+        cell_path.reverse()
+        self.publish_visualization(all_frontiers, msg, cell_path, (best[1], best[2], best[3]))
+        self.get_logger().info(
+            f'Frontier visualization: {len(all_frontiers)} cells, '
+            f'{kept_clusters} clusters, BFS preview {len(cell_path)} waypoints'
+        )
         return best[1], best[2], best[3]
 
     def tick(self):
